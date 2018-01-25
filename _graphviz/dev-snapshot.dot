@@ -1,0 +1,166 @@
+# Dev Snapshot
+digraph dev_snapshot {
+
+  "Dev Snapshot" -> Language
+
+  CSS_Framework [
+    shape=record
+    label="{Framework|Bootstrap\l}"
+  ]
+
+  Language -> CSS
+  CSS -> { CSS_Framework }
+
+  JavaScript_Framework [
+    shape=record
+    label="{Framework|GWT\lAngularJS\lAngular\l}"
+  ]
+
+  Language -> JavaScript
+  JavaScript -> { JavaScript_Framework }
+
+  Java_Build [
+    shape=record
+    label="{Package Manager|Gradle\lMaven\lAnt\l}"
+  ]
+
+  Java_Framework [
+    shape=record
+    label="{Framework|Spring Framework\lSpring Security\lSpring Boot\l}"
+  ]
+
+  Java_Testing [
+    shape=record
+    label="{Testing|JUnit\lMockito\l}"
+  ]
+
+  Java_Server [
+    shape=record
+    label="{Web Server|Nginx\lWildfly\lJBoss\lGlassFish\lTomcat\lJetty\l}"
+  ]
+
+  Java_Web [
+    shape=record
+    label="{Web Framework|JAX-RS\lJAX-WS\lJSP\lJSF\lPrimefaces\l}"
+  ]
+
+  Java_Libraries [
+    shape=record
+    label="{Library|Lucene\lJasperReports\lJaCoCo\l}"
+  ]
+
+  Java_Extensions [
+    shape=record
+    label="{Extensions|AspectJ\l}"
+  ]
+
+  Language -> Java
+  Java -> { Java_Build Java_Framework Java_Testing Java_Server Java_Web Java_Libraries Java_Extensions }
+
+  "Dev Snapshot" -> "Q&A"
+
+  Static_Analysis [
+    shape=record
+    label="{Static Analysis|SonarQube\lFortify\l}"
+  ]
+
+  "Q&A" -> { Static_Analysis }
+
+  "Dev Snapshot" -> "CI/CD"
+
+  CI_CD [
+    shape=record
+    label="{Continuous Integration/Deployment|Jenkins\lTravis CI\l}"
+  ]
+
+  "CI/CD" -> { CI_CD }
+
+  "Dev Snapshot" -> SCM
+
+  Source_Control [
+    shape=record
+    label="{Source Control|Git\lSubversion\l}"
+  ]
+
+  Source_Control_Service [
+    shape=record
+    label="{Cloud Service|GitHub\lBitBucket\lGitLab\l}"
+  ]
+
+  SCM -> { Source_Control Source_Control_Service }
+
+  "Dev Snapshot" -> Storage
+
+  Relational [
+    shape=record
+    label="{Relational|Oracle\lPostgreSQL\lDB2\lSybase\lSQLite\lHyperSQL\lMySQL\lAS400\l}"
+  ]
+
+  NoSQL [
+    shape=record
+    label="{NoSQL|Redis\lMongoDB\l}"
+  ]
+
+  Caching [
+    shape=record
+    label="{Caching|Redis\l}"
+  ]
+  
+  Storage -> { Relational NoSQL Caching }
+
+  "Dev Snapshot" -> Environment
+
+  OS [
+    shape=record
+    label="{OS|Windows\lUbuntu Server\l}"
+  ]
+
+  IDE [
+    shape=record
+    label="{IDE|NetBeans\lEclipse\lSublime\l}"
+  ]
+
+  Environment -> { OS IDE }
+
+  "Dev Snapshot" -> Deployment
+
+  Cloud_Deployment [
+    shape=record
+    label="{Cloud Deployment|OpenShift\lDigitalOcean\lHeroku\lPivotal Cloud Foundry\lGitHub Pages\l}"
+  ]
+
+  Container [
+    shape=record
+    label="{Container|Docker\l}"
+  ]
+
+  Deployment -> { Cloud_Deployment Container }
+
+  "Dev Snapshot" -> Project
+
+  Project_Management [
+    shape=record
+    label="{Project Management|Jira\lZenHub\lConfluence\lRedmine\l}"
+  ]
+
+  Methodology [
+    shape=record
+    label="{Methodology|RUP\lScrum\lXP\lTDD\l}"
+  ]
+
+  Project -> { Project_Management Methodology }
+
+  "Dev Snapshot" -> Design
+
+  Patterns [
+    shape=record
+    label="{Design Patterns|GOF Design Patterns\lJ2EE Patterns\l}"
+  ]
+  
+  Architectural [
+    shape=record
+    label="{Architectural Patterns|Layered\lClient-server\lMaster-slave\lBroker\lEvent-bus\lMVC\lMVP\lMVW\l}"
+  ]
+
+  Design -> { Patterns Architectural }
+}
