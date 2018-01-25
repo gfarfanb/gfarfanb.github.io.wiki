@@ -31,7 +31,7 @@ dot -Tsvg dev-snapshot.dot -o ../img/dev-snapshot.svg
 
 ### Scripts
 
-If you want to compile all DOT files (`_graphviz/**/*.dot`) to SVG files (`img/**/*.svg`)
+If you want to compile all DOT files (`_graphviz/**/*.dot`) to PNG files (`img/**/*.png`)
  you can use the following command:
 
 ```bash
