@@ -1,6 +1,4 @@
 
-# Graphviz image generation
-
 ## Graphviz setup
 
 ### Windows approach
